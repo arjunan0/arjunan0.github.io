@@ -1,0 +1,310 @@
+---
+import ThemeToggle from "../components/ThemeToggle.astro";
+import Layout from "../layouts/Layout.astro";
+
+const experience = [
+  {
+    company: "National Institute of Cyber Security",
+    role: "Head of Design Systems",
+    startDate: "2023",
+    endDate: "2024",
+    description:
+      "Kickstart Design System efforts for government projects. Audit and advise more than 25 existing crucial governmental services for front-end practices and accessibility compliances.",
+    link: "https://example.com",
+  },
+  {
+    company: "Rewatch",
+    role: "Senior Software Engineer",
+    startDate: "2022",
+    endDate: "2023",
+    description:
+      "Fullstack web development with Rails. Led efforts on front-end components and accessibility auditing and compliance.",
+    link: "https://rewatch.com",
+  },
+  {
+    company: "GitHub",
+    role: "Senior Software Engineer",
+    startDate: "2013",
+    endDate: "2020",
+    description:
+      "Product Design → Design Systems → Web Systems (vanilla JavaScript and frontend infrastructure). From design to fullstack development. Led efforts on Web Components and accessibility compliance and auditing for Microsoft acquisition.",
+    link: "https://github.com",
+  },
+];
+
+const projects = [
+  {
+    name: "WebShield",
+    description: "A revolutionary task management app built with Svelte.",
+    link: "https://github.com/username/project-alpha",
+    year: "2023",
+    skills: ["Svelte", "TypeScript", "TailwindCSS"],
+  },
+];
+
+const education = [
+  {
+    school: "University of Technology",
+    degree: "B.S. Computer Science",
+    startYear: "2016",
+    endYear: "2020",
+    major: "Computer Science",
+    gpa: "3.8/4.0",
+    coursework: [
+      "Data Structures",
+      "Algorithms",
+      "Web Development",
+      "Database Systems",
+    ],
+    location: "San Francisco, CA",
+  },
+];
+
+const skills = [
+  {
+    category: "Programming Languages",
+    items: ["TypeScript", "JavaScript", "Swift", "Python", "SQL"],
+  },
+  {
+    category: "Technologies",
+    items: [
+      "React",
+      "Svelte",
+      "Astro",
+      "Next.js",
+      "Node.js",
+      "TailwindCSS",
+      "PostgreSQL",
+      "SwiftUI",
+    ],
+  },
+  {
+    category: "Operating Systems",
+    items: ["macOS", "Linux", "Windows"],
+  },
+  {
+    category: "Natural Languages",
+    items: ["English (Native)", "Spanish (Conversational)"],
+  },
+];
+---
+
+<Layout title="Resume">
+  <main class="max-w-3xl mx-auto px-6 py-12 md:py-20 text-gray-900 dark:text-white">
+    <div class="flex justify-end mb-8">
+      <ThemeToggle />
+    </div>
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row items-start md:items-center gap-6 mb-16">
+      <div class="w-24 h-24 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-3xl">
+        <!-- Placeholder Avatar -->
+        <span>👋</span>
+      </div>
+      <div>
+        <h1 class="text-2xl font-medium">Arjun P</h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">
+          @ The Delaware Valley (He/Him)
+        </p>
+        <a
+          href="../"
+          class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors mt-1 inline-block"
+        >
+          arjunan0.github.io ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Contact -->
+    <section class="mb-16">
+      <h2 class="text-base font-medium text-gray-500 dark:text-gray-400 mb-8">
+        Contact
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8">
+        <div class="text-gray-500 dark:text-gray-500 font-mono text-sm pt-1">
+          Socials
+        </div>
+        <div class="flex flex-col gap-2 items-start">
+          <a
+            href="mailto:alex@example.com"
+            class="text-gray-900 dark:text-white"
+          >
+            alex@example.com ↗
+          </a>
+          <a
+            href="https://github.com/arjunan0"
+            target="_blank"
+            class="text-gray-900 dark:text-white"
+          >
+            GitHub ↗
+          </a>
+          <!-- <a
+            href="https://twitter.com/alex"
+            target="_blank"
+            class="text-gray-900 dark:text-white">Twitter ↗</a
+          > -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="mb-16">
+      <h2 class="text-base font-medium text-gray-500 dark:text-gray-400 mb-8">
+        Education
+      </h2>
+      <div class="flex flex-col gap-12">
+        {education.map((edu) => (
+          <div class="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8">
+            <div class="text-gray-500 dark:text-gray-500 font-mono text-sm pt-1">
+              {edu.startYear} — {edu.endYear}
+            </div>
+            <div>
+              <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                {edu.school}
+              </h3>
+              <div class="text-gray-500 dark:text-gray-400 text-sm mt-1">
+                <p>
+                  {edu.degree} in {edu.major}
+                </p>
+                <p>GPA: {edu.gpa}</p>
+                <p>{edu.location}</p>
+              </div>
+              <div class="mt-3">
+                <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
+                  Relevant Coursework
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  {edu.coursework.map((course) => (
+                    <span class="text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 px-2 py-0.5 rounded">
+                      {course}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="mb-16">
+      <h2 class="text-base font-medium text-gray-500 dark:text-gray-400 mb-8">
+        Projects
+      </h2>
+      <div class="flex flex-col gap-12">
+        {projects.map((project) => (
+          <div class="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8">
+            <div class="text-gray-500 dark:text-gray-500 font-mono text-sm pt-1">
+              {project.year}
+            </div>
+            <div>
+              <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                {project.name}
+                <a
+                  href={project.link}
+                  target="_blank"
+                  class="inline-block ml-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+                >
+                  ↗
+                </a>
+              </h3>
+              <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-2">
+                {project.description}
+              </p>
+              <div class="flex flex-wrap gap-2 mt-3">
+                {project.skills.map((skill) => (
+                  <span class="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs rounded-md">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="mb-16">
+      <h2 class="text-base font-medium text-gray-500 dark:text-gray-400 mb-8">
+        Work Experience
+      </h2>
+      <div class="flex flex-col gap-12">
+        {experience.map((job) => (
+          <div class="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8">
+            <div class="text-gray-500 dark:text-gray-500 font-mono text-sm pt-1">
+              {job.startDate} — {job.endDate}
+            </div>
+            <div>
+              <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                {job.role} at {job.company}
+                {job.link && (
+                  <a
+                    href={job.link}
+                    target="_blank"
+                    class="inline-block ml-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+                  >
+                    ↗
+                  </a>
+                )}
+              </h3>
+              <p class="text-gray-500 dark:text-gray-400 text-sm mt-1 mb-4">
+                Remote
+              </p>
+              <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                {job.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="mb-16">
+      <h2 class="text-base font-medium text-gray-500 dark:text-gray-400 mb-8">
+        Skills
+      </h2>
+      <div class="flex flex-col gap-4">
+        {skills.map((category) => (
+          <div class="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8">
+            <div class="text-gray-500 dark:text-gray-500 font-mono text-sm pt-1">
+              {category.category}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              {category.items.map((skill) => (
+                <span class="px-2 py-1 my-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs rounded-md whitespace-nowrap">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Nationality & Residency -->
+    <section class="mb-16">
+      <h2 class="text-base font-medium text-gray-500 dark:text-gray-400 mb-8">
+        Nationality & Residency
+      </h2>
+      <div class="flex flex-col gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8">
+          <div class="text-gray-500 dark:text-gray-500 font-mono text-sm pt-1">
+            Nationality
+          </div>
+          <div class="text-gray-900 dark:text-white">United States</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8">
+          <div class="text-gray-500 dark:text-gray-500 font-mono text-sm pt-1">
+            Residency
+          </div>
+          <div class="text-gray-900 dark:text-white">
+            United States (Citizen)
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

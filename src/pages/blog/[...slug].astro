@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import ThemeToggle from "../../components/ThemeToggle.astro";
+
+// 1. Generate a new path for every collection entry
+export async function getStaticPaths() {
+  const blogEntries = await getCollection("blog");
+  return blogEntries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+// 2. For your template, you can access the prop data
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<Layout title={entry.data.title}>
+  <nav class="p-8 flex justify-end">
+    <ThemeToggle />
+  </nav>
+  <article class="mx-auto max-w-[800px] p-8">
+    <h1>{entry.data.title}</h1>
+    <p><em>{entry.data.pubDate.toDateString()}</em></p>
+    <hr />
+    <!-- 3. This renders your MDX content and Svelte components -->
+    <Content />
+  </article>
+</Layout>

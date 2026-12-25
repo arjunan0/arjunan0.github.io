@@ -1,0 +1,29 @@
+---
+import Part from "../layouts/Part.astro";
+
+const { sectionName, gmail, github } = Astro.props;
+---
+
+<Part>
+  <h2 class="font-bold">{sectionName}</h2>
+  <a
+    class="link-info mb-2 mr-2 flex items-baseline"
+    href={"mailto:" + gmail + "@gmail.com"}
+  >
+    Email
+  </a>
+  <!-- <a class="contact-info" href="https://example.com">Résumé/CV</a> -->
+  <a
+    class="link-info mb-2 mr-2 flex items-baseline"
+    href={"https://github.com/" + github}
+  >
+    GitHub
+  </a>
+  <!-- <a class="contact-info" href={"https://linkedin.com/in/" + linkedin}
+    >LinkedIn</a
+  > -->
+  <!-- <a class="link-info" href="/blog/">Blog</a> -->
+  <a class="link-info" href="/resume/">
+    Resume
+  </a>
+</Part>

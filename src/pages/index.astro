@@ -1,0 +1,19 @@
+---
+import Links from "../components/Links.astro";
+import MainHeading from "../components/MainHeading.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Arjun P.">
+  <main class="mx-auto max-w-[800px] p-8">
+    <nav class="mb-8 flex justify-end">
+      <ThemeToggle />
+    </nav>
+    <MainHeading
+      name="Arjun P."
+      title="Undergrad B.S. Computer Science Student"
+    />
+    <Links sectionName="Links" gmail="ap2045202" github="arjunan0" />
+  </main>
+</Layout>
