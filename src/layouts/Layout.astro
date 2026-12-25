@@ -1,21 +1,54 @@
 ---
-const { title } = Astro.props;
+import "../styles/globals.css";
+import ThemeToggle from "../components/ThemeToggle.astro";
+
+const { title, description = "Arjun P., a computer science undergraduate.", back } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Astro description" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <script is:inline>
+      // Apply the saved preference before the page paints.
+      let dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved) dark = saved === "dark";
+      } catch {
+        // Storage may be disabled.
+      }
+      document.documentElement.classList.toggle("dark", dark);
+    </script>
   </head>
-  <body>
-    <div class="min-w-full min-h-screen dark:bg-[#121212] dark:text-white">
-      <slot />
+  <body class:list={{ home: !back }}>
+    <div class="mx-auto w-full max-w-2xl px-6 py-10 sm:px-10 sm:py-16">
+      <header class="flex items-center justify-between print:hidden">
+        {back ? (
+          <a class="inline-flex items-center gap-2 py-2" href={back.href}>
+            <span aria-hidden="true">←</span> {back.label}
+          </a>
+        ) : (
+          <svg class="size-14 text-accent sm:size-16" viewBox="0 0 64 64" fill="none"
+            stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <g transform="rotate(24 32 32)">
+              <circle cx="32" cy="32" r="30" />
+              <ellipse cx="32" cy="32" rx="21" ry="30" />
+              <ellipse cx="32" cy="32" rx="8" ry="30" />
+              <path d="M2 32h60M6 17q26 7 52 0M6 47q26-7 52 0M15 7q17 5 34 0M15 57q17-5 34 0" />
+            </g>
+          </svg>
+        )}
+        <ThemeToggle />
+      </header>
+      <main class="mt-12 sm:mt-16 print:mt-0">
+        <slot />
+      </main>
     </div>
   </body>
 </html>

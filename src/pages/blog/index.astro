@@ -1,31 +1,24 @@
 ---
-import ThemeToggle from "../../components/ThemeToggle.astro";
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 
-// Fetch all posts and sort by date
 const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
 
-<Layout title="My Blog">
-  <main class="mx-auto max-w-[800px] p-8">
-    <nav class="mb-8 flex justify-end">
-      <ThemeToggle />
-    </nav>
-    <h1 class="font-bold">Blog Archive</h1>
-    <ul>
-      {
-        posts.map((post) => (
-          <li>
-            <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
-            <time class="ml-1" datetime={post.data.pubDate.toISOString()}>
-              {post.data.pubDate.toDateString()}
-            </time>
-          </li>
-        ))
-      }
-    </ul>
-  </main>
+<Layout title="Blog | Arjun P." back={{ href: "/", label: "Home" }}>
+  <h1>Blog Archive</h1>
+  <ul class="mt-10">
+    {
+      posts.map((post) => (
+        <li class="flex flex-wrap items-baseline justify-between gap-2 border-t border-line py-5">
+          <a class="text-lg font-medium text-accent" href={`/blog/${post.slug}/`}>{post.data.title}</a>
+          <time class="text-muted" datetime={post.data.pubDate.toISOString()}>
+            {post.data.pubDate.toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}
+          </time>
+        </li>
+      ))
+    }
+  </ul>
 </Layout>

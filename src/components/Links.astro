@@ -1,29 +1,27 @@
 ---
-import Part from "../layouts/Part.astro";
-
-const { sectionName, gmail, github } = Astro.props;
+import { email, github } from "../profile";
 ---
 
-<Part>
-  <h2 class="font-bold">{sectionName}</h2>
-  <a
-    class="link-info mb-2 mr-2 flex items-baseline"
-    href={"mailto:" + gmail + "@gmail.com"}
-  >
-    Email
-  </a>
-  <!-- <a class="contact-info" href="https://example.com">Résumé/CV</a> -->
-  <a
-    class="link-info mb-2 mr-2 flex items-baseline"
-    href={"https://github.com/" + github}
-  >
-    GitHub
-  </a>
-  <!-- <a class="contact-info" href={"https://linkedin.com/in/" + linkedin}
-    >LinkedIn</a
-  > -->
-  <!-- <a class="link-info" href="/blog/">Blog</a> -->
-  <a class="link-info" href="/resume/">
-    Resume
-  </a>
-</Part>
+<nav aria-label="Links" class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5 font-medium sm:gap-x-9 sm:text-lg">
+  <a href={`mailto:${email}`}>Email</a>
+  <a href={github}>GitHub</a>
+  <a href="/resume/">Resume</a>
+</nav>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
+  }
+
+  a::after {
+    content: "↗" / "";
+    color: var(--color-accent);
+  }
+
+  a[href="/resume/"]::after {
+    content: "→" / "";
+  }
+</style>
